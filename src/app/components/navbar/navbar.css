@@ -1,0 +1,13 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.active-link {
+  background: rgba(16, 1, 1, 0.2);
+  border-radius: 4px;
+}

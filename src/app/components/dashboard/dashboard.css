@@ -1,0 +1,188 @@
+/* Main Layout - Pure White & Deep Black */
+.dashboard-container {
+  padding: 40px;
+  background-color: #fafdfd; 
+  min-height: 100vh;
+  color: #000000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.dashboard-container h1 {
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  font-weight: 900; /* Extra bold for that high-end look */
+  color: #393636;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.summary-card {
+  border: 1px solid #000000; /* Sharp black borders */
+  border-radius: 0px !important; /* Sharp corners for a more architectural feel */
+  box-shadow: none !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: #a09fa8;
+}
+
+/* Hover effect: Inverts the card */
+.summary-card:hover {
+  background-color: #000000;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.summary-card:hover h3, 
+.summary-card:hover .amount {
+  color: #ffffff !important;
+}
+
+.summary-card:hover mat-icon {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.summary-card mat-card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32px !important;
+}
+
+/* High Contrast Icon Boxes */
+.summary-card mat-icon {
+  font-size: 20px;
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-right: 20px;
+  background-color: #000000;
+  color: #945757;
+}
+
+/* Gray variations for context without using "colors" */
+.income mat-icon { background-color: #374151; }
+.expenses mat-icon { background-color: #9ca3af; color: #000000; }
+.monthly mat-icon { background-color: #f3f4f6; color: #000000; border: 1px solid #000000; }
+
+.summary-card h3 {
+  margin: 0;
+  color: #363738;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.amount {
+  font-size: 1.85rem;
+  font-weight: 900;
+  margin-top: 2px;
+  color: #000000;
+}
+
+/* Removing green/red - keeping it all black for the "Sleek" vibe */
+.income-amount, .expense-amount, .negative {
+  color: #000000;
+}
+
+/* Content Cards */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 32px;
+}
+
+mat-card.recent-transactions,
+mat-card.category-spending {
+  border-radius: 0px !important;
+  border: 1px solid #e5e7eb;
+  box-shadow: none !important;
+}
+
+mat-card-title {
+  font-size: 1rem !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #000000 !important;
+}
+
+/* Transaction List Styling */
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.transaction-category {
+  font-weight: 800;
+  color: #000000;
+  font-size: 0.95rem;
+  text-transform: lowercase; /* Stylistic choice for pro look */
+}
+
+.transaction-date {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.transaction-amount {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+/* Category Items */
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.category-name {
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* Solid Black Bullet */
+.category-name::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: #000000;
+  margin-right: 12px;
+}
+
+.no-data {
+  color: #9ca3af;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 40px;
+}
+
+/* Material Button - High Contrast Black Box */
+[mat-button], [mat-flat-button] {
+  border-radius: 0px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid #000000 !important;
+}

@@ -1,0 +1,106 @@
+.dashboard-wrapper {
+  padding: 32px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  color: #1e293b;
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+
+    .text-muted {
+      color: #64748b;
+      margin-top: 4px;
+    }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-widget {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24px !important;
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+
+  .widget-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+
+    mat-icon { font-size: 28px; width: 28px; height: 28px; }
+
+    &.balance { background: #e0e7ff; color: #4338ca; }
+    &.income { background: #dcfce7; color: #15803d; }
+    &.expenses { background: #fee2e2; color: #b91c1c; }
+  }
+
+  .widget-content {
+    label { font-size: 0.875rem; color: #64748b; font-weight: 500; }
+    h2 { font-size: 1.5rem; font-weight: 700; margin: 4px 0; }
+    .negative { color: #ef4444; }
+
+    .trend {
+      display: flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      gap: 4px;
+
+      mat-icon { font-size: 14px; width: 14px; height: 14px; }
+      &.up { color: #22c55e; }
+      &.down { color: #ef4444; }
+    }
+  }
+}
+
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 1024px) { grid-template-columns: 1fr; }
+}
+
+.sleek-card {
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1) !important;
+  margin-bottom: 24px;
+
+  mat-card-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    mat-card-title { font-size: 1.125rem; font-weight: 600; }
+  }
+
+  .chart-container {
+    padding: 24px;
+    min-height: 300px;
+  }
+}

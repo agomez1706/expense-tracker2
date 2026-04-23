@@ -1,0 +1,113 @@
+<div class="edit-transaction-container">
+  <mat-card class="edit-transaction-card">
+    <mat-card-header>
+      <mat-card-title>
+        <h2>Edit Transaction</h2>
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (errorMessage()) {
+        <div class="error-message">
+          <mat-icon>error</mat-icon>
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Transaction Type -->
+      <div class="type-selector">
+        <button
+          mat-raised-button
+          [color]="type() === 'expense' ? 'warn' : 'basic'"
+          (click)="type.set('expense')"
+          class="type-btn"
+        >
+          <mat-icon>arrow_downward</mat-icon> Expense
+        </button>
+        <button
+          mat-raised-button
+          [color]="type() === 'income' ? 'primary' : 'basic'"
+          (click)="type.set('income')"
+          class="type-btn"
+        >
+          <mat-icon>arrow_upward</mat-icon> Income
+        </button>
+      </div>
+
+      <!-- Amount -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Amount ($)</mat-label>
+        <input
+          matInput
+          type="number"
+          [ngModel]="amount()"
+          (ngModelChange)="amount.set(+$event)"
+          name="amount"
+          placeholder="0.00"
+        />
+        <mat-icon matSuffix>attach_money</mat-icon>
+      </mat-form-field>
+
+      <!-- Category -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Category</mat-label>
+        <mat-select
+          [ngModel]="category()"
+          (ngModelChange)="category.set($event)"
+          name="category"
+        >
+          @for (cat of categoryService.categories(); track cat.name) {
+            <mat-option [value]="cat.name">
+              {{ cat.icon }} {{ cat.name }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Date -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          [ngModel]="date()"
+          (ngModelChange)="date.set($event)"
+          name="date"
+        />
+        <mat-datepicker-toggle matSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
+
+      <!-- Notes -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Notes</mat-label>
+        <textarea
+          matInput
+          [ngModel]="notes()"
+          (ngModelChange)="notes.set($event)"
+          name="notes"
+          placeholder="Add any notes here"
+          rows="3"
+        ></textarea>
+        <mat-icon matSuffix>notes</mat-icon>
+      </mat-form-field>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        (click)="onSubmit()"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Saving...' : 'Save Changes' }}
+      </button>
+      <a mat-stroked-button routerLink="/transactions" class="full-width mt-8">
+        Cancel
+      </a>
+    </mat-card-actions>
+
+  </mat-card>
+</div>

@@ -1,0 +1,148 @@
+<div class="transaction-list-container">
+  <div class="header">
+    <h1>Transactions</h1>
+    <button mat-raised-button color="primary" routerLink="/add-transaction">
+      <mat-icon>add</mat-icon> Add Transaction
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <mat-card class="filter-card">
+    <mat-card-header>
+      <mat-card-title>Search & Filter</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="filter-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Search</mat-label>
+          <input
+            matInput
+            [ngModel]="searchText()"
+            (ngModelChange)="searchText.set($event)"
+            placeholder="Search by category or notes"
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Category</mat-label>
+          <mat-select
+            [ngModel]="filterCategory()"
+            (ngModelChange)="filterCategory.set($event)"
+          >
+            <mat-option value="">All Categories</mat-option>
+            @for (cat of categoryService.categories(); track cat.name) {
+              <mat-option [value]="cat.name">
+                {{ cat.icon }} {{ cat.name }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Type</mat-label>
+          <mat-select
+            [ngModel]="filterType()"
+            (ngModelChange)="filterType.set($event)"
+          >
+            <mat-option value="">All Types</mat-option>
+            <mat-option value="income">Income</mat-option>
+            <mat-option value="expense">Expense</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Min Amount</mat-label>
+          <input
+            matInput
+            type="number"
+            [ngModel]="filterMinAmount()"
+            (ngModelChange)="filterMinAmount.set($event)"
+            placeholder="0"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Max Amount</mat-label>
+          <input
+            matInput
+            type="number"
+            [ngModel]="filterMaxAmount()"
+            (ngModelChange)="filterMaxAmount.set($event)"
+            placeholder="Any"
+          />
+        </mat-form-field>
+
+      </div>
+      <button mat-stroked-button (click)="clearFilters()">
+        <mat-icon>clear</mat-icon> Clear Filters
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Transactions -->
+  <mat-card class="transactions-card">
+    <mat-card-content>
+      @if (filteredTransactions().length === 0) {
+        <div class="no-data">
+          <mat-icon>receipt_long</mat-icon>
+          <p>No transactions found.</p>
+          <button mat-raised-button color="primary" routerLink="/add-transaction">
+            Add your first transaction
+          </button>
+        </div>
+      }
+
+      @for (transaction of filteredTransactions(); track transaction.id) {
+        <div class="transaction-item">
+          <div class="transaction-left">
+            <div class="transaction-type-icon"
+              [class.income-icon]="transaction.type === 'income'"
+              [class.expense-icon]="transaction.type === 'expense'"
+            >
+              <mat-icon>
+                {{ transaction.type === 'income' ? 'arrow_upward' : 'arrow_downward' }}
+              </mat-icon>
+            </div>
+            <div class="transaction-details">
+              <span class="transaction-category">{{ transaction.category }}</span>
+              <span class="transaction-notes">{{ transaction.notes }}</span>
+              <span class="transaction-date">
+                {{ transaction.date | date:'mediumDate' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="transaction-right">
+            <span
+              class="transaction-amount"
+              [class.income-amount]="transaction.type === 'income'"
+              [class.expense-amount]="transaction.type === 'expense'"
+            >
+              {{ transaction.type === 'income' ? '+' : '-' }}
+              {{ transaction.amount | currency }}
+            </span>
+            <div class="transaction-actions">
+              <button
+                mat-icon-button
+                color="primary"
+                [routerLink]="['/edit-transaction', transaction.id]"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="onDelete(transaction.id!)"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        <mat-divider />
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,117 @@
+<div class="budget-container">
+  <h1>Budget Planning</h1>
+
+  <!-- Overall Summary -->
+  <div class="summary-grid">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>account_balance_wallet</mat-icon>
+        <h3>Total Budget</h3>
+        <p class="amount">{{ totalBudget() | currency }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>trending_down</mat-icon>
+        <h3>Total Spent This Month</h3>
+        <p class="amount expense-amount">{{ totalSpent() | currency }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <mat-icon>savings</mat-icon>
+        <h3>Remaining Budget</h3>
+        <p
+          class="amount"
+          [class.expense-amount]="totalBudget() - totalSpent() < 0"
+          [class.income-amount]="totalBudget() - totalSpent() >= 0"
+        >
+          {{ (totalBudget() - totalSpent()) | currency }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Category Budgets -->
+  <mat-card class="budget-card">
+    <mat-card-header>
+      <mat-card-title>Category Budgets</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @for (item of budgetSummary(); track item.name) {
+        <div class="budget-item">
+          <div class="budget-header">
+            <div class="category-info">
+              <span class="category-icon">{{ item.icon }}</span>
+              <span class="category-name">{{ item.name }}</span>
+            </div>
+
+            @if (editingCategory() === item.name) {
+              <div class="edit-budget">
+                <mat-form-field appearance="outline" class="budget-input">
+                  <mat-label>Budget ($)</mat-label>
+                  <input
+                    matInput
+                    type="number"
+                    [ngModel]="newBudget()"
+                    (ngModelChange)="newBudget.set(+$event)"
+                  />
+                </mat-form-field>
+                <button
+                  mat-icon-button
+                  color="primary"
+                  (click)="saveBudget(item.id)"
+                >
+                  <mat-icon>check</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  color="warn"
+                  (click)="cancelEditing()"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            } @else {
+              <div class="budget-amounts">
+                <span class="spent">{{ item.spent | currency }} spent</span>
+                <span class="budget-limit">
+                  of {{ item.budget > 0 ? (item.budget | currency) : 'No budget set' }}
+                </span>
+                <button
+                  mat-icon-button
+                  (click)="startEditing(item.name, item.budget)"
+                >
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+
+          @if (item.budget > 0) {
+            <mat-progress-bar
+              [value]="item.percentage"
+              [color]="item.status === 'over' ? 'warn' :
+                       item.status === 'warning' ? 'accent' : 'primary'"
+            />
+            @if (item.status === 'over') {
+              <p class="alert-message over-budget">
+                <mat-icon>warning</mat-icon>
+                Over budget by {{ (item.spent - item.budget) | currency }}!
+              </p>
+            } @else if (item.status === 'warning') {
+              <p class="alert-message near-budget">
+                <mat-icon>info</mat-icon>
+                Nearing budget limit!
+              </p>
+            }
+          }
+
+        </div>
+        <mat-divider />
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

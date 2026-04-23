@@ -1,0 +1,151 @@
+<div class="profile-container">
+  <h1>My Profile</h1>
+
+  <!-- Profile Card -->
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <div class="avatar">
+        {{ authService.currentUser()?.displayName?.charAt(0)?.toUpperCase() }}
+      </div>
+      <mat-card-title>
+        {{ authService.currentUser()?.displayName }}
+      </mat-card-title>
+      <mat-card-subtitle>
+        {{ authService.currentUser()?.email }}
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      @if (successMessage()) {
+        <div class="success-message">
+          <mat-icon>check_circle</mat-icon>
+          {{ successMessage() }}
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-message">
+          <mat-icon>error</mat-icon>
+          {{ errorMessage() }}
+        </div>
+      }
+
+      @if (isEditing()) {
+        <div class="edit-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Display Name</mat-label>
+            <input
+              matInput
+              [ngModel]="displayName()"
+              (ngModelChange)="displayName.set($event)"
+              name="displayName"
+              placeholder="Enter your name"
+            />
+            <mat-icon matSuffix>person</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Monthly Budget Goal ($)</mat-label>
+            <input
+              matInput
+              type="number"
+              [ngModel]="budgetGoal()"
+              (ngModelChange)="budgetGoal.set(+$event)"
+              name="budgetGoal"
+              placeholder="0.00"
+            />
+            <mat-icon matSuffix>attach_money</mat-icon>
+          </mat-form-field>
+        </div>
+      } @else {
+        <div class="profile-info">
+          <div class="info-item">
+            <mat-icon>person</mat-icon>
+            <div>
+              <span class="info-label">Display Name</span>
+              <span class="info-value">
+                {{ authService.currentUser()?.displayName }}
+              </span>
+            </div>
+          </div>
+          <mat-divider />
+          <div class="info-item">
+            <mat-icon>email</mat-icon>
+            <div>
+              <span class="info-label">Email</span>
+              <span class="info-value">
+                {{ authService.currentUser()?.email }}
+              </span>
+            </div>
+          </div>
+          <mat-divider />
+          <div class="info-item">
+            <mat-icon>savings</mat-icon>
+            <div>
+              <span class="info-label">Monthly Budget Goal</span>
+              <span class="info-value">
+                {{ authService.currentUser()?.budgetGoal | currency }}
+              </span>
+            </div>
+          </div>
+        </div>
+      }
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      @if (isEditing()) {
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="saveProfile()"
+          [disabled]="isSaving()"
+        >
+          {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+        </button>
+        <button mat-stroked-button (click)="cancelEditing()">
+          Cancel
+        </button>
+      } @else {
+        <button mat-raised-button color="primary" (click)="startEditing()">
+          <mat-icon>edit</mat-icon> Edit Profile
+        </button>
+        <button mat-stroked-button color="warn" (click)="authService.logout()">
+          <mat-icon>logout</mat-icon> Logout
+        </button>
+      }
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Stats Card -->
+  <mat-card class="stats-card">
+    <mat-card-header>
+      <mat-card-title>My Statistics</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <mat-icon>receipt_long</mat-icon>
+          <span class="stat-value">{{ getTotalTransactions() }}</span>
+          <span class="stat-label">Total Transactions</span>
+        </div>
+        <div class="stat-item">
+          <mat-icon class="income-icon">trending_up</mat-icon>
+          <span class="stat-value income-amount">
+            {{ getTotalIncome() | currency }}
+          </span>
+          <span class="stat-label">Total Income</span>
+        </div>
+        <div class="stat-item">
+          <mat-icon class="expense-icon">trending_down</mat-icon>
+          <span class="stat-value expense-amount">
+            {{ getTotalExpenses() | currency }}
+          </span>
+          <span class="stat-label">Total Expenses</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

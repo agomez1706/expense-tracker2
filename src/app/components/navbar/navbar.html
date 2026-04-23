@@ -1,0 +1,25 @@
+@if (authService.currentUser()) {
+  <mat-toolbar color="primary">
+    <span class="brand">Expense Tracker</span>
+    <span class="spacer"></span>
+
+    <a mat-button routerLink="/dashboard" routerLinkActive="active-link">
+      <mat-icon>dashboard</mat-icon> Dashboard
+    </a>
+    <a mat-button routerLink="/transactions" routerLinkActive="active-link">
+      <mat-icon>list</mat-icon> Transactions
+    </a>
+    <a mat-button routerLink="/categories" routerLinkActive="active-link">
+      <mat-icon>category</mat-icon> Categories
+    </a>
+    <a mat-button routerLink="/budget" routerLinkActive="active-link">
+      <mat-icon>account_balance_wallet</mat-icon> Budget
+    </a>
+    <a mat-button routerLink="/profile" routerLinkActive="active-link">
+      <mat-icon>person</mat-icon> Profile
+    </a>
+    <button mat-button (click)="authService.logout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </mat-toolbar>
+}
